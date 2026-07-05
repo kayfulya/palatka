@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Палатка до 17 000 ₽ — подбор</title>
+<style>
+  :root{
+    --bg:#f6f3ec;
+    --card:#fffdf8;
+    --ink:#2c2a26;
+    --muted:#7a746a;
+    --line:#e6e0d4;
+    --olive:#6b7350;
+    --olive-soft:#eef0e6;
+    --ochre:#b5843f;
+    --ochre-soft:#f6ecd9;
+    --green:#4f7a52;
+    --red:#a85b4c;
+    --red-soft:#f6e6e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    padding:32px 18px 80px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{margin-bottom:28px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:600;margin-bottom:8px}
+  h1{font-size:32px;line-height:1.15;font-weight:700;margin-bottom:10px}
+  .lead{color:var(--muted);font-size:16px;max-width:640px}
+  .budget{
+    display:inline-flex;align-items:baseline;gap:10px;margin-top:18px;
+    background:var(--olive-soft);border:1px solid #dfe3d2;border-radius:12px;
+    padding:12px 18px;
+  }
+  .budget b{font-size:24px;color:var(--olive)}
+  .budget span{font-size:13px;color:var(--muted)}
+
+  section{margin-top:34px}
+  h2{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--ochre)}
+
+  .note{
+    background:var(--ochre-soft);border:1px solid #ecdcbb;border-radius:12px;
+    padding:16px 18px;font-size:15px;color:#6b5836;margin-bottom:6px;
+  }
+  .note b{color:#5a4826}
+
+  /* Карточки вариантов */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:680px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;position:relative;display:flex;flex-direction:column;
+  }
+  .card.best{border-color:var(--olive);box-shadow:0 6px 22px rgba(107,115,80,.12)}
+  .tag{
+    position:absolute;top:-11px;left:18px;font-size:11px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:20px;
+  }
+  .tag.win{background:var(--olive);color:#fff}
+  .tag.alt{background:var(--ochre);color:#fff}
+  .tag.budget-tag{background:var(--green);color:#fff}
+  .card h3{font-size:18px;margin-bottom:4px}
+  .card .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .price{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .price small{font-size:14px;font-weight:400;color:var(--muted)}
+  .price-note{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .in{color:var(--green);font-weight:600}
+  .out{color:var(--red);font-weight:600}
+  ul.spec{list-style:none;font-size:14px;margin-top:auto}
+  ul.spec li{padding:5px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+  ul.spec li:first-child{border-top:none}
+  ul.spec .k{color:var(--muted)}
+  ul.spec .v{font-weight:600;text-align:right}
+  .ok{color:var(--green)}
+  .warn{color:var(--red)}
+
+  /* Таблица */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{background:#f0ece2;font-weight:600;font-size:13px;color:var(--muted);position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:none}
+  td.crit{font-weight:600;color:var(--ink)}
+  .yes{color:var(--green);font-weight:600}
+  .no{color:var(--red);font-weight:600}
+  .hl{background:var(--olive-soft)}
+
+  .footer-note{
+    margin-top:30px;font-size:13px;color:var(--muted);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  .footer-note b{color:var(--ink)}
+  a{color:var(--olive);text-decoration:none;border-bottom:1px solid #c7cdb4}
+  .disc{font-size:12px;color:#a49c8d;margin-top:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Подбор палатки · 4 места · для Ули и Лёши</div>
+    <h1>Большая непромокаемая палатка,<br>чтобы стоять в полный рост</h1>
+    <p class="lead">Двухслойная, проклеенные швы, тент 4000–6000&nbsp;мм, высота около 185&nbsp;см. Проверено по официальным сайтам и 5–6 магазинам.</p>
+    <div class="budget"><b>до 17 000 ₽</b><span>рабочий бюджет</span></div>
+  </header>
+
+  <section>
+    <div class="note">
+      <b>Сразу главное про названия.</b> «Тонар&nbsp;4 Сахара», «Сахара&nbsp;4» и «Талберг» — это по факту <b>один бренд Talberg</b>. «Сахара» — просто серая версия его линеек. Отдельного «Тонара&nbsp;Сахара» не существует, а настоящая <b>Helios&nbsp;Sahara-4</b> дешёвая, но тент всего 3000&nbsp;мм — промокает, твой порог не проходит.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>Что реально влезает в 17 000 ₽</h2>
+    <div class="cards">
+
+      <div class="card best">
+        <span class="tag budget-tag">Выбор в бюджет</span>
+        <h3>Talberg Blander 4</h3>
+        <div class="sub">двухслойная · 4 места · Китай</div>
+        <div class="price">от 15 440 ₽ <small>до ~20 000 ₽</small></div>
+        <div class="price-note"><span class="in">Влезает в 17k</span> — по нижней цене маркетплейсов, наличие надо ловить</div>
+        <ul class="spec">
+          <li><span class="k">Высота (пик)</span><span class="v">180–190 см</span></li>
+          <li><span class="k">Тент</span><span class="v ok">5000 мм ✓</span></li>
+          <li><span class="k">Дно</span><span class="v ok">&gt;10000 мм ✓</span></li>
+          <li><span class="k">Швы</span><span class="v ok">проклеены ✓</span></li>
+          <li><span class="k">Вес</span><span class="v">9,5 кг</span></li>
+        </ul>
+      </div>
+
+      <div class="card best">
+        <span class="tag win">Больше места + выше</span>
+        <h3>Talberg Base 4</h3>
+        <div class="sub">двухслойная · 4 места · 500 см длина</div>
+        <div class="price">от 14 310 ₽ <small>до ~26 000 ₽</small></div>
+        <div class="price-note"><span class="in">Влезает в 17k</span> — самая высокая и просторная, но цена скачет сильнее</div>
+        <ul class="spec">
+          <li><span class="k">Высота (пик)</span><span class="v">200 см</span></li>
+          <li><span class="k">Тент</span><span class="v ok">5000 мм ✓</span></li>
+          <li><span class="k">Дно</span><span class="v ok">&gt;10000 мм ✓</span></li>
+          <li><span class="k">Швы</span><span class="v ok">проклеены ✓</span></li>
+          <li><span class="k">Вес</span><span class="v">10,7 кг</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>Чуть дороже бюджета — но стоит знать</h2>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag alt">Честные 185 в спальне</span>
+        <h3>BTrace Osprey 4</h3>
+        <div class="sub">двухслойная · 4 места · спальня 185 см</div>
+        <div class="price">21 750 ₽ <small>(pk-99.ru)</small></div>
+        <div class="price-note"><span class="out">Выше 17k на ~5 000 ₽</span></div>
+        <ul class="spec">
+          <li><span class="k">Высота спальни</span><span class="v ok">185 см ✓</span></li>
+          <li><span class="k">Тент</span><span class="v ok">5000 мм ✓</span></li>
+          <li><span class="k">Дно</span><span class="v ok">10000 мм ✓</span></li>
+          <li><span class="k">Швы</span><span class="v ok">проклеены ✓</span></li>
+          <li><span class="k">Вес</span><span class="v">10 кг</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag alt">Дёшево, но промокает</span>
+        <h3>Helios / Premier Sahara-4</h3>
+        <div class="sub">двухслойная · 4 места · настоящая «Сахара-4»</div>
+        <div class="price">~11 895 ₽</div>
+        <div class="price-note"><span class="out">Не проходит по воде</span></div>
+        <ul class="spec">
+          <li><span class="k">Высота</span><span class="v">~180 см</span></li>
+          <li><span class="k">Тент</span><span class="v warn">3000 мм ✗</span></li>
+          <li><span class="k">Дно</span><span class="v">так себе</span></li>
+          <li><span class="k">Швы</span><span class="v">проклеены</span></li>
+          <li><span class="k">Вес</span><span class="v">5,5 кг</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>Полное сравнение</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th class="hl">Blander 4</th>
+            <th class="hl">Base 4</th>
+            <th>Blander 4 Sahara</th>
+            <th>BTrace Osprey 4</th>
+            <th>Helios Sahara-4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="crit">Цена от</td><td class="hl"><b>15 440 ₽</b></td><td class="hl"><b>14 310 ₽</b></td><td>18 260 ₽</td><td>21 750 ₽</td><td>11 895 ₽</td></tr>
+          <tr><td class="crit">В 17 000 ₽</td><td class="hl yes">да ✓</td><td class="hl yes">да ✓</td><td class="no">нет</td><td class="no">нет</td><td class="yes">да</td></tr>
+          <tr><td class="crit">Мест</td><td class="hl">4</td><td class="hl">4</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><td class="crit">Двухслойная</td><td class="hl yes">да</td><td class="hl yes">да</td><td class="yes">да</td><td class="yes">да</td><td class="yes">да</td></tr>
+          <tr><td class="crit">Высота (пик)</td><td class="hl">190 см</td><td class="hl"><b>200 см</b></td><td>190 см</td><td>190 см</td><td>~180 см</td></tr>
+          <tr><td class="crit">Высота спальни</td><td class="hl">180 см</td><td class="hl">~185 см</td><td>180 см</td><td><b>185 см</b></td><td>~170 см</td></tr>
+          <tr><td class="crit">Тент (вода)</td><td class="hl yes">5000 мм</td><td class="hl yes">5000 мм</td><td class="yes">5000 мм</td><td class="yes">5000 мм</td><td class="no">3000 мм</td></tr>
+          <tr><td class="crit">Дно</td><td class="hl yes">&gt;10000</td><td class="hl yes">&gt;10000</td><td class="yes">&gt;10000</td><td class="yes">10000</td><td>слабое</td></tr>
+          <tr><td class="crit">Швы проклеены</td><td class="hl yes">да</td><td class="hl yes">да</td><td class="yes">да</td><td class="yes">да</td><td class="yes">да</td></tr>
+          <tr><td class="crit">Вес</td><td class="hl">9,5 кг</td><td class="hl">10,7 кг</td><td>9,5 кг</td><td>10 кг</td><td>5,5 кг</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>Что брать</h2>
+    <div class="footer-note">
+      <p style="margin-bottom:10px"><b>В бюджет и по всем критериям:</b> <b>Talberg Blander 4</b> или <b>Base 4</b>. Base — выше (пик 200 см) и просторнее, но цена скачет сильнее; Blander — легче и стабильно дешевле. Обе двухслойные, тент 5000 мм, дно &gt;10000, швы проклеены.</p>
+      <p style="margin-bottom:10px"><b>Где ловить цену:</b> не на официальном talberg-russia.ru (там до 37 000 ₽ за то же самое!). Смотри на площадках — <b>hikeandkayak, terra-mag, trampclub, palatka.ru, e-katalog</b>, доставка по РФ есть.</p>
+      <p><b>Про «стоять в полный рост»:</b> у купольных палаток пик тента ≠ высота спальни. Если рост до 180 — стоите в любой из Talberg. Если 185+ и хочется стоять именно в спальне, а не в тамбуре — это <b>Base 4</b> (200 см) или <b>BTrace Osprey 4</b> (спальня 185, но +5 000 ₽ сверх бюджета).</p>
+    </div>
+  </section>
+
+  <p class="disc">Цены — нижняя граница по маркетплейсам на июль 2026, наличие проверять при заказе. Водостойкость 5000 мм — заявка производителя, не независимый тест (но на Blander есть живой отзыв: не протекла в ливень).</p>
+
+</div>
+</body>
+</html>
